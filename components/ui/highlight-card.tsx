@@ -13,6 +13,7 @@ interface Highlight {
 
 interface HighlightCardProps {
   highlight: Highlight
+  showDetails?: boolean
 }
 
 const getColorClass = (color: Highlight["color"]) => {
@@ -32,7 +33,7 @@ const getColorClass = (color: Highlight["color"]) => {
   }
 }
 
-export default function HighlightCard({ highlight }: HighlightCardProps) {
+export default function HighlightCard({ highlight, showDetails }: HighlightCardProps) {
   return (
     <Card className={`border-l-4 ${getColorClass(highlight.color)} border-slate-200`}>
       <CardContent className="p-4">
@@ -48,12 +49,12 @@ export default function HighlightCard({ highlight }: HighlightCardProps) {
         )}
 
         <div className="flex items-center gap-3 text-xs text-slate-500">
-          {highlight.chapter && <span>{highlight.chapter}</span>}
-          {highlight.page_number && <span>Page {highlight.page_number}</span>}
-          <div className="flex items-center">
+          {showDetails && highlight.chapter && <span>{highlight.chapter}</span>}
+          {showDetails && highlight.page_number && <span>Page {highlight.page_number}</span>}
+          {showDetails && <div className="flex items-center">
             <Calendar className="w-3 h-3 mr-1" />
             {new Date(highlight.date_created).toLocaleDateString()}
-          </div>
+          </div>}
         </div>
       </CardContent>
     </Card>

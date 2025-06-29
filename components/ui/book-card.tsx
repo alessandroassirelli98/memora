@@ -47,7 +47,10 @@ const getStatusText = (status: Book["status"]) => {
 
 export default function BookCard({ book, onClick }: BookCardProps) {
   return (
-    <Card className="hover:shadow-sm transition-shadow cursor-pointer border-slate-200" onClick={onClick}>
+    <Card
+      className="transition-transform duration-200 hover:scale-105 hover:shadow-lg hover:z-10 cursor-pointer border-slate-200"
+      onClick={onClick}
+    >
       <CardHeader className="pb-3">
         <div className="flex items-start justify-between">
           <div className="flex-1 min-w-0">

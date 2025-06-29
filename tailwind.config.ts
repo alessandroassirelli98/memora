@@ -34,8 +34,8 @@ const config: Config = {
   				foreground: 'hsl(var(--muted-foreground))'
   			},
   			accent: {
-  				DEFAULT: 'hsl(var(--accent))',
-  				foreground: 'hsl(var(--accent-foreground))'
+  				DEFAULT: '#a78bfa',
+  				foreground: '#fff',
   			},
   			destructive: {
   				DEFAULT: 'hsl(var(--destructive))',

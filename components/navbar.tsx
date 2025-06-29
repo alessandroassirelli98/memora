@@ -15,12 +15,16 @@ import { BookOpen, User, LogOut } from "lucide-react"
 import { createClient } from "@/lib/supabase/client"
 import { useRouter } from "next/navigation"
 import type { User as SupabaseUser } from "@supabase/supabase-js"
+import { Sun, Moon } from "lucide-react"
+import { Toggle } from "@/components/ui/toggle"
+import { useTheme } from "next-themes"
 
 export default function Navbar() {
   const [user, setUser] = useState<SupabaseUser | null>(null)
   const [loading, setLoading] = useState(true)
   const router = useRouter()
   const supabase = createClient()
+  const { theme, setTheme } = useTheme();
 
   useEffect(() => {
     const getUser = async () => {
@@ -56,17 +60,26 @@ export default function Navbar() {
   }
 
   return (
-    <nav className="border-b border-slate-200 bg-white">
+    <nav className="border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 transition-colors">
       <div className="container mx-auto px-4">
-        <div className="flex h-14 items-center justify-between">
-          <Link href="/" className="flex items-center space-x-2">
-            <BookOpen className="h-5 w-5 text-slate-900" />
-            <span className="font-medium text-slate-900">ReadWise</span>
+        <div className="flex h-16 items-center justify-between">
+          <Link href="/" className="flex items-center space-x-2 select-none">
+            <BookOpen className="h-6 w-6 text-accent" />
+            <span className="font-semibold text-xl tracking-tight text-accent">Readwise</span>
           </Link>
-
-          <div className="flex items-center">
+          <div className="flex items-center gap-2">
+            <Toggle
+              aria-label="Toggle dark mode"
+              pressed={theme === 'dark'}
+              onPressedChange={(on) => setTheme(on ? 'dark' : 'light')}
+              variant="outline"
+              size="sm"
+              className="border-none focus:ring-0 focus:outline-none"
+            >
+              {theme === 'dark' ? <Moon className="h-5 w-5" /> : <Sun className="h-5 w-5" />}
+            </Toggle>
             {loading ? (
-              <div className="w-8 h-8 bg-slate-100 rounded-full animate-pulse" />
+              <div className="w-8 h-8 bg-muted rounded-full animate-pulse" />
             ) : user ? (
               <DropdownMenu>
                 <DropdownMenuTrigger asChild>
@@ -78,7 +91,7 @@ export default function Navbar() {
                 </DropdownMenuTrigger>
                 <DropdownMenuContent className="w-48" align="end">
                   <div className="px-2 py-1.5">
-                    <p className="text-sm text-slate-600 truncate">{user.email}</p>
+                    <p className="text-sm text-muted-foreground truncate">{user.email}</p>
                   </div>
                   <DropdownMenuSeparator />
                   <DropdownMenuItem onClick={() => router.push("/books")}>

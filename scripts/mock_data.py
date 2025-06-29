@@ -107,7 +107,6 @@ MOCK_HIGHLIGHTS: List[Dict[str, Any]] = [
         "user_id": "b7b9d31b-59e8-4bd2-b55b-c5aa12b6f144",
         "parent_id": None,
         "child_ids": ["2"],
-        "type": "general"
     },
     {
         "id": "2",
@@ -121,7 +120,6 @@ MOCK_HIGHLIGHTS: List[Dict[str, Any]] = [
         "user_id": "b7b9d31b-59e8-4bd2-b55b-c5aa12b6f144",
         "parent_id": "1",
         "child_ids": [],
-        "type": "reflection"
     },
     {
         "id": "3",
@@ -135,7 +133,6 @@ MOCK_HIGHLIGHTS: List[Dict[str, Any]] = [
         "user_id": "b7b9d31b-59e8-4bd2-b55b-c5aa12b6f144",
         "parent_id": None,
         "child_ids": [],
-        "type": "fact"
     },
     {
         "id": "4",
@@ -149,7 +146,6 @@ MOCK_HIGHLIGHTS: List[Dict[str, Any]] = [
         "user_id": "b7b9d31b-59e8-4bd2-b55b-c5aa12b6f144",
         "parent_id": None,
         "child_ids": [],
-        "type": "data"
     }
 ]
 
