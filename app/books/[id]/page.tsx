@@ -31,6 +31,9 @@ interface Highlight {
   chapter?: string
   date_created: string
   color: "yellow" | "blue" | "green" | "red" | "purple"
+  parent_id?: string | null
+  child_ids?: string[]
+  type: "general" | "fact" | "reflection" | "data"
 }
 
 interface AIInsight {
@@ -174,6 +177,9 @@ export default function BookDetailPage() {
       text: newHighlight,
       date_created: new Date().toISOString().split("T")[0],
       color: "yellow",
+      type: "general",
+      parent_id: null,
+      child_ids: [],
     }
 
     setHighlights((prev) => [highlight, ...prev])
@@ -316,34 +322,106 @@ export default function BookDetailPage() {
               </Button>
             </div>
 
-            <div className="space-y-4">
-              {aiInsights.map((insight) => (
-                <Card key={insight.id} className="border-slate-200">
-                  <CardHeader className="pb-3">
-                    <CardTitle className="text-base font-medium flex items-center">
-                      <Sparkles className="w-4 h-4 mr-2 text-purple-600" />
-                      {insight.title}
-                    </CardTitle>
-                  </CardHeader>
-                  <CardContent className="pt-0">
-                    <p className="text-slate-700 text-sm leading-relaxed">{insight.content}</p>
-                    <p className="text-xs text-slate-500 mt-3">
-                      {new Date(insight.date_generated).toLocaleDateString()}
-                    </p>
-                  </CardContent>
-                </Card>
-              ))}
+            {/* Group highlights by parent/child relationships */}
+            <div className="space-y-6">
+              {/* Find root highlights (no parent_id) */}
+              {highlights
+                .filter((h) => !h.parent_id)
+                .map((parent) => (
+                  <div key={parent.id} className="border rounded-lg p-4 bg-slate-50">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Badge
+                        className={
+                          parent.type === "general"
+                            ? "bg-gray-200 text-gray-800"
+                            : parent.type === "fact"
+                            ? "bg-blue-200 text-blue-800"
+                            : parent.type === "reflection"
+                            ? "bg-purple-200 text-purple-800"
+                            : parent.type === "data"
+                            ? "bg-green-200 text-green-800"
+                            : ""
+                        }
+                      >
+                        {parent.type.charAt(0).toUpperCase() + parent.type.slice(1)}
+                      </Badge>
+                      <span className="text-xs text-slate-500">{new Date(parent.date_created).toLocaleDateString()}</span>
+                    </div>
+                    <div className="font-medium text-slate-800 mb-1">{parent.text}</div>
+                    {parent.note && <div className="text-slate-600 text-sm mb-1">{parent.note}</div>}
+                    <div className="flex flex-wrap gap-2 text-xs text-slate-500">
+                      {parent.chapter && <span>Chapter: {parent.chapter}</span>}
+                      {parent.page_number && <span>Page: {parent.page_number}</span>}
+                    </div>
+                    {/* Render children if any */}
+                    {parent.child_ids && parent.child_ids.length > 0 && (
+                      <div className="mt-4 ml-4 border-l-2 border-slate-200 pl-4 space-y-3">
+                        {highlights
+                          .filter((h) => h.parent_id === parent.id)
+                          .map((child) => (
+                            <div key={child.id} className="bg-white rounded p-3 border">
+                              <div className="flex items-center gap-2 mb-1">
+                                <Badge
+                                  className={
+                                    child.type === "general"
+                                      ? "bg-gray-200 text-gray-800"
+                                      : child.type === "fact"
+                                      ? "bg-blue-200 text-blue-800"
+                                      : child.type === "reflection"
+                                      ? "bg-purple-200 text-purple-800"
+                                      : child.type === "data"
+                                      ? "bg-green-200 text-green-800"
+                                      : ""
+                                  }
+                                >
+                                  {child.type.charAt(0).toUpperCase() + child.type.slice(1)}
+                                </Badge>
+                                <span className="text-xs text-slate-500">{new Date(child.date_created).toLocaleDateString()}</span>
+                              </div>
+                              <div className="font-medium text-slate-800 mb-1">{child.text}</div>
+                              {child.note && <div className="text-slate-600 text-sm mb-1">{child.note}</div>}
+                              <div className="flex flex-wrap gap-2 text-xs text-slate-500">
+                                {child.chapter && <span>Chapter: {child.chapter}</span>}
+                                {child.page_number && <span>Page: {child.page_number}</span>}
+                              </div>
+                            </div>
+                          ))}
+                      </div>
+                    )}
+                  </div>
+                ))}
 
-              {aiInsights.length === 0 && (
-                <div className="text-center py-12">
-                  <Sparkles className="w-12 h-12 text-slate-300 mx-auto mb-4" />
-                  <p className="text-slate-600 mb-4">No insights yet</p>
-                  <Button onClick={generateAIInsights} disabled={generatingAI} size="sm">
-                    <Sparkles className="w-4 h-4 mr-2" />
-                    {generatingAI ? "Generating..." : "Generate Insights"}
-                  </Button>
-                </div>
-              )}
+              {/* Render unlinked highlights (orphans) */}
+              {highlights
+                .filter((h) => h.parent_id && !highlights.some((p) => p.id === h.parent_id))
+                .map((orphan) => (
+                  <div key={orphan.id} className="border rounded-lg p-4 bg-slate-100">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Badge
+                        className={
+                          orphan.type === "general"
+                            ? "bg-gray-200 text-gray-800"
+                            : orphan.type === "fact"
+                            ? "bg-blue-200 text-blue-800"
+                            : orphan.type === "reflection"
+                            ? "bg-purple-200 text-purple-800"
+                            : orphan.type === "data"
+                            ? "bg-green-200 text-green-800"
+                            : ""
+                        }
+                      >
+                        {orphan.type.charAt(0).toUpperCase() + orphan.type.slice(1)}
+                      </Badge>
+                      <span className="text-xs text-slate-500">{new Date(orphan.date_created).toLocaleDateString()}</span>
+                    </div>
+                    <div className="font-medium text-slate-800 mb-1">{orphan.text}</div>
+                    {orphan.note && <div className="text-slate-600 text-sm mb-1">{orphan.note}</div>}
+                    <div className="flex flex-wrap gap-2 text-xs text-slate-500">
+                      {orphan.chapter && <span>Chapter: {orphan.chapter}</span>}
+                      {orphan.page_number && <span>Page: {orphan.page_number}</span>}
+                    </div>
+                  </div>
+                ))}
             </div>
           </TabsContent>
         </Tabs>

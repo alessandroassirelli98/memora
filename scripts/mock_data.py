@@ -104,7 +104,10 @@ MOCK_HIGHLIGHTS: List[Dict[str, Any]] = [
         "chapter": "Chapter 1",
         "date_created": (datetime.now() - timedelta(days=25)).isoformat(),
         "color": "yellow",
-        "user_id": "b7b9d31b-59e8-4bd2-b55b-c5aa12b6f144"
+        "user_id": "b7b9d31b-59e8-4bd2-b55b-c5aa12b6f144",
+        "parent_id": None,
+        "child_ids": ["2"],
+        "type": "general"
     },
     {
         "id": "2",
@@ -115,7 +118,10 @@ MOCK_HIGHLIGHTS: List[Dict[str, Any]] = [
         "chapter": "Chapter 2",
         "date_created": (datetime.now() - timedelta(days=23)).isoformat(),
         "color": "blue",
-        "user_id": "b7b9d31b-59e8-4bd2-b55b-c5aa12b6f144"
+        "user_id": "b7b9d31b-59e8-4bd2-b55b-c5aa12b6f144",
+        "parent_id": "1",
+        "child_ids": [],
+        "type": "reflection"
     },
     {
         "id": "3",
@@ -126,7 +132,10 @@ MOCK_HIGHLIGHTS: List[Dict[str, Any]] = [
         "chapter": "Chapter 2",
         "date_created": (datetime.now() - timedelta(days=20)).isoformat(),
         "color": "green",
-        "user_id": "b7b9d31b-59e8-4bd2-b55b-c5aa12b6f144"
+        "user_id": "b7b9d31b-59e8-4bd2-b55b-c5aa12b6f144",
+        "parent_id": None,
+        "child_ids": [],
+        "type": "fact"
     },
     {
         "id": "4",
@@ -137,7 +146,10 @@ MOCK_HIGHLIGHTS: List[Dict[str, Any]] = [
         "chapter": "Chapter 1",
         "date_created": (datetime.now() - timedelta(days=10)).isoformat(),
         "color": "yellow",
-        "user_id": "b7b9d31b-59e8-4bd2-b55b-c5aa12b6f144"
+        "user_id": "b7b9d31b-59e8-4bd2-b55b-c5aa12b6f144",
+        "parent_id": None,
+        "child_ids": [],
+        "type": "data"
     }
 ]
 

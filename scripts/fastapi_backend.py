@@ -90,6 +90,9 @@ class Highlight(BaseModel):
     date_created: datetime
     color: str
     user_id: str
+    parent_id: Optional[str] = None
+    child_ids: List[str] = []
+    type: str  # "general", "fact", "reflection", "data"
 
 class AIInsight(BaseModel):
     id: str
