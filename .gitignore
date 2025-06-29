@@ -7,6 +7,9 @@
 /.next/
 /out/
 
+# python
+/scripts/__pycache__
+
 # production
 /build
 
