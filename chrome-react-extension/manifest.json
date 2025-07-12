@@ -1,0 +1,19 @@
+{
+  "manifest_version": 3,
+  "name": "React TypeScript Supabase Auth Extension",
+  "version": "1.0",
+  "description": "Chrome extension with React TypeScript and Supabase authentication",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://*.supabase.co/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Login Extension"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
