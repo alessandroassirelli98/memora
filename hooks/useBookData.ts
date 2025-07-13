@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import { useRouter } from "next/navigation"
-import { createClient } from "@/lib/supabase/client"
+import { createSupabaseClient } from "@/lib/supabase/client"
 import type { User } from "@supabase/supabase-js"
 import type { Book, Highlight, AIInsight } from "@/types/book"
 
@@ -11,7 +11,7 @@ export function useBookData(bookId: string) {
   const [aiInsights, setAiInsights] = useState<AIInsight[]>([])
   const [loading, setLoading] = useState(true)
   const router = useRouter()
-  const supabase = createClient()
+  const supabase = createSupabaseClient()
 
   const fetchBookData = async (bookId: string) => {
     try {

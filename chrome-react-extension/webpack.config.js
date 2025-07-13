@@ -8,6 +8,7 @@ module.exports = {
     path: path.resolve(__dirname, 'dist'),
     filename: 'popup.js',
   },
+  devtool: 'source-map',
   module: {
     rules: [
       {
@@ -18,27 +19,43 @@ module.exports = {
           options: {
             presets: [
               '@babel/preset-env',
-              '@babel/preset-react',
+              ['@babel/preset-react', {
+                runtime: 'automatic',
+                importSource: 'react'
+              }],
               '@babel/preset-typescript'
             ],
           },
         },
       },
+      {
+        test: /\.css$/i,
+        use: [
+          'style-loader',
+          'css-loader',
+          'postcss-loader',
+        ],
+      },
     ],
   },
   resolve: {
-    extensions: ['.ts', '.tsx', '.js', '.jsx'],
+    extensions: ['.tsx', '.ts', '.js'],
+    alias: {
+      'react': path.resolve(__dirname, '../node_modules/react'),
+      'react-dom': path.resolve(__dirname, '../node_modules/react-dom'),
+      '@': path.resolve(__dirname, '..'),
+    },
   },
   plugins: [
-    new Dotenv({
-      systemvars: true,
-      path: '../.env.local'
-    }),
     new CopyWebpackPlugin({
       patterns: [
         { from: 'manifest.json', to: 'manifest.json' },
         { from: 'popup.html', to: 'popup.html' },
       ],
+    }),
+    new Dotenv({
+      path: '../.env.local',
+      safe: true,
     }),
   ],
 };

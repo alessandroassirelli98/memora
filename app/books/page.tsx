@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { BookOpen, Plus, Search, Calendar, CheckCircle } from "lucide-react"
-import { createClient } from "@/lib/supabase/client"
+import { createSupabaseClient } from "@/lib/supabase/client"
 import type { User } from "@supabase/supabase-js"
 import BookCard from "@/components/ui/book-card"
 import StatsCard from "@/components/ui/stats-card"
@@ -27,7 +27,7 @@ export default function BooksPage() {
   const [loading, setLoading] = useState(true)
   const [searchTerm, setSearchTerm] = useState("")
   const router = useRouter()
-  const supabase = createClient()
+  const supabase = createSupabaseClient()
 
   useEffect(() => {
     const getUser = async () => {

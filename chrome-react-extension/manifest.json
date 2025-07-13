@@ -1,17 +1,21 @@
 {
   "manifest_version": 3,
-  "name": "React TypeScript Supabase Auth Extension",
+  "name": "Readwise Clone Extension",
   "version": "1.0",
-  "description": "Chrome extension with React TypeScript and Supabase authentication",
+  "description": "Save and organize your reading highlights from across the web",
   "permissions": [
-    "storage"
+    "storage",
+    "activeTab",
+    "scripting"
   ],
   "host_permissions": [
-    "https://*.supabase.co/*"
+    "https://*.supabase.co/*",
+    "https://*.amazon.com/*",
+    "https://*.kindle.com/*"
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Login Extension"
+    "default_title": "Readwise"
   },
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"

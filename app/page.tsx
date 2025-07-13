@@ -4,14 +4,14 @@ import { Button } from "@/components/ui/button"
 import { useRouter } from "next/navigation"
 import { BookOpen, Sparkles, Star, CheckCircle, Lightbulb } from "lucide-react"
 import type { User as SupabaseUser } from "@supabase/supabase-js"
-import { createClient } from "@/lib/supabase/client"
+import { createSupabaseClient } from "@/lib/supabase/client"
 
 
 
 export default function HomePage() {
   const router = useRouter()
   const [user, setUser] = useState<SupabaseUser | null>(null)
-  const supabase = createClient()
+  const supabase = createSupabaseClient()
 
 
 

@@ -9,18 +9,27 @@
         "type-check": "tsc --noEmit"
     },
     "dependencies": {
-        "react": "^18.2.0",
-        "react-dom": "^18.2.0"
+        "@radix-ui/react-avatar": "^1.1.10",
+        "@radix-ui/react-dropdown-menu": "^2.1.15",
+        "@radix-ui/react-toggle": "^1.1.9",
+        "@supabase/supabase-js": "^2.50.5",
+        "class-variance-authority": "^0.7.1",
+        "clsx": "^2.1.1",
+        "lucide-react": "^0.525.0",
+        "react": "^19.0.0",
+        "react-dom": "^19.0.0",
+        "tailwind-merge": "^3.3.1",
+        "tailwindcss": "^3.4.17"
     },
     "devDependencies": {
         "@babel/core": "^7.22.0",
+        "@babel/plugin-transform-runtime": "^7.28.0",
         "@babel/preset-env": "^7.22.0",
         "@babel/preset-react": "^7.22.0",
         "@babel/preset-typescript": "^7.22.0",
-        "@tailwindcss/postcss": "^4.1.11",
         "@types/chrome": "^0.0.246",
-        "@types/react": "^18.2.0",
-        "@types/react-dom": "^18.2.0",
+        "@types/react": "^19.0.0",
+        "@types/react-dom": "^19.0.0",
         "autoprefixer": "^10.4.21",
         "babel-loader": "^9.1.0",
         "copy-webpack-plugin": "^11.0.0",
@@ -28,9 +37,8 @@
         "dotenv-webpack": "^8.0.0",
         "postcss-loader": "^8.1.1",
         "style-loader": "^4.0.0",
-        "tailwindcss": "^4.1.11",
         "typescript": "^5.1.0",
-        "webpack": "^5.88.0",
-        "webpack-cli": "^5.1.0"
+        "webpack": "^5.100.1",
+        "webpack-cli": "^5.1.4"
     }
 }

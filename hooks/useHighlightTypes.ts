@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react"
 import type { HighlightColor } from "@/types/book"
+// import '../app/globals.css'; // Adjust path if needed
 
 export function useHighlightTypes() {
   const [types, setTypes] = useState<string[]>(["General", "Fact", "Reflection", "Data"])
