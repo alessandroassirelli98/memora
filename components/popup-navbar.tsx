@@ -16,7 +16,7 @@ import type { User as SupabaseUser } from "@supabase/supabase-js"
 import { Sun, Moon } from "lucide-react"
 import { Toggle } from "@/components/ui/toggle"
 
-export function PopupNavbar({ onLogoClick }: { onLogoClick?: () => void }) {
+export function PopupNavbar({ onLogoClick, onSignIn, onLogout }: { onLogoClick?: () => void; onSignIn?: () => void; onLogout?: () => void }) {
   const [user, setUser] = useState<SupabaseUser | null>(null)
   const [loading, setLoading] = useState(true)
   const [theme, setTheme] = useState<'light' | 'dark'>('light')
@@ -44,6 +44,10 @@ export function PopupNavbar({ onLogoClick }: { onLogoClick?: () => void }) {
 
   const handleSignOut = async () => {
     await supabase.auth.signOut()
+    // Trigger the logout callback to show landing page
+    if (onLogout) {
+      onLogout()
+    }
   }
 
   const handleThemeToggle = () => {
@@ -56,6 +60,13 @@ export function PopupNavbar({ onLogoClick }: { onLogoClick?: () => void }) {
     // Navigate to the extension's landing page
     if (onLogoClick) {
       onLogoClick()
+    }
+  }
+
+  const handleSignIn = () => {
+    // Trigger sign in flow
+    if (onSignIn) {
+      onSignIn()
     }
   }
 
@@ -104,7 +115,12 @@ export function PopupNavbar({ onLogoClick }: { onLogoClick?: () => void }) {
                 </DropdownMenuContent>
               </DropdownMenu>
             ) : (
-              <Button variant="ghost" size="sm" className="h-7 px-2 text-xs">
+              <Button 
+                variant="ghost" 
+                size="sm" 
+                className="h-7 px-2 text-xs"
+                onClick={handleSignIn}
+              >
                 <User className="h-3 w-3 mr-1" />
                 Sign in
               </Button>
