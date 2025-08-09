@@ -23,12 +23,12 @@ export function BookHeader({ book }: BookHeaderProps) {
       <div className="mb-8">
         <div className="flex items-start justify-between mb-4">
           <div>
-            <h1 className="text-2xl font-medium text-slate-900 mb-1">{book.title}</h1>
-            <p className="text-slate-600 mb-2">{book.author}</p>
+            <h1 className="text-2xl font-medium text-foreground mb-1">{book.title}</h1>
+            <p className="text-muted-foreground mb-2">{book.author}</p>
             {book.rating && (
               <div className="flex items-center">
                 <Star className="w-4 h-4 text-yellow-500 mr-1" />
-                <span className="text-sm text-slate-600">{book.rating}/5</span>
+                <span className="text-sm text-muted-foreground">{book.rating}/5</span>
               </div>
             )}
           </div>

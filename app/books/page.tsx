@@ -100,22 +100,22 @@ export default function BooksPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-900"></div>
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-foreground"></div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background text-foreground">
       <div className="container mx-auto px-4 py-8">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-8">
           <div>
-            <h1 className="text-2xl font-medium text-slate-900 mb-1">Library</h1>
-            <p className="text-slate-600">{books.length} books</p>
+            <h1 className="text-2xl font-medium text-foreground mb-1">Library</h1>
+            <p className="text-muted-foreground">{books.length} books</p>
           </div>
-          <Button className="mt-4 md:mt-0 bg-slate-900 hover:bg-slate-800">
+          <Button className="mt-4 md:mt-0">
             <Plus className="w-4 h-4 mr-2" />
             Add Book
           </Button>
@@ -123,12 +123,12 @@ export default function BooksPage() {
 
         {/* Search */}
         <div className="relative mb-8">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-slate-400 w-4 h-4" />
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground w-4 h-4" />
           <Input
             placeholder="Search books..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="pl-10 border-slate-200"
+            className="pl-10"
           />
         </div>
 
@@ -150,7 +150,7 @@ export default function BooksPage() {
             icon={Calendar}
             value={books.filter((b) => b.status === "want-to-read").length}
             label="To Read"
-            color="text-slate-600"
+            color="text-muted-foreground"
           />
         </div>
 
@@ -163,15 +163,15 @@ export default function BooksPage() {
 
         {filteredBooks.length === 0 && (
           <div className="text-center py-16">
-            <BookOpen className="w-12 h-12 text-slate-300 mx-auto mb-4" />
-            <h3 className="text-lg font-medium text-slate-600 mb-2">
+            <BookOpen className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
+            <h3 className="text-lg font-medium text-foreground mb-2">
               {searchTerm ? "No books found" : "No books yet"}
             </h3>
-            <p className="text-slate-500 mb-4">
+            <p className="text-muted-foreground mb-4">
               {searchTerm ? "Try a different search term" : "Add your first book to get started"}
             </p>
             {!searchTerm && (
-              <Button className="bg-slate-900 hover:bg-slate-800">
+              <Button>
                 <Plus className="w-4 h-4 mr-2" />
                 Add Book
               </Button>

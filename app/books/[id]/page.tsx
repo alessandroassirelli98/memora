@@ -37,30 +37,30 @@ export default function BookDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
-        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-slate-900"></div>
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-foreground"></div>
       </div>
     )
   }
 
   if (!book) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
-          <p className="text-slate-600 mb-4">Book not found</p>
+          <p className="text-muted-foreground mb-4">Book not found</p>
         </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background text-foreground">
       <div className="container mx-auto px-4 py-6">
         <BookHeader book={book} />
 
         {/* Tabs */}
         <Tabs defaultValue="highlights" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-3 bg-slate-100">
+          <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="highlights" className="text-sm">
               Highlights ({highlights.length})
             </TabsTrigger>

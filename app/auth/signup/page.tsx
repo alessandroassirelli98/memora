@@ -38,8 +38,8 @@ export default function SignUpPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center px-4">
-      <Card className="w-full max-w-sm border-slate-200">
+    <div className="min-h-screen bg-background text-foreground flex items-center justify-center px-4">
+      <Card className="w-full max-w-sm">
         <CardHeader className="text-center pb-4">
           <CardTitle className="text-xl font-medium">Create Account</CardTitle>
         </CardHeader>
@@ -67,7 +67,6 @@ export default function SignUpPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="border-slate-200"
               />
             </div>
 
@@ -82,18 +81,17 @@ export default function SignUpPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 minLength={6}
-                className="border-slate-200"
               />
             </div>
 
-            <Button type="submit" className="w-full bg-slate-900 hover:bg-slate-800" disabled={loading}>
+            <Button type="submit" className="w-full" disabled={loading}>
               {loading ? "Creating account..." : "Sign Up"}
             </Button>
           </form>
 
           <div className="mt-4 text-center text-sm">
-            <span className="text-slate-600">Already have an account? </span>
-            <Link href="/auth/login" className="text-slate-900 hover:underline">
+            <span className="text-muted-foreground">Already have an account? </span>
+            <Link href="/auth/login" className="text-foreground hover:underline">
               Sign in
             </Link>
           </div>

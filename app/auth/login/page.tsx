@@ -38,8 +38,8 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white flex items-center justify-center px-4">
-      <Card className="w-full max-w-sm border-slate-200">
+    <div className="min-h-screen bg-background text-foreground flex items-center justify-center px-4">
+      <Card className="w-full max-w-sm">
         <CardHeader className="text-center pb-4">
           <CardTitle className="text-xl font-medium">Sign In</CardTitle>
         </CardHeader>
@@ -61,7 +61,6 @@ export default function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
-                className="border-slate-200"
               />
             </div>
 
@@ -75,18 +74,18 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
-                className="border-slate-200"
+                className="pl-10"
               />
             </div>
 
-            <Button type="submit" className="w-full bg-slate-900 hover:bg-slate-800" disabled={loading}>
+            <Button type="submit" className="w-full" disabled={loading}>
               {loading ? "Signing in..." : "Sign In"}
             </Button>
           </form>
 
           <div className="mt-4 text-center text-sm">
-            <span className="text-slate-600">Need an account? </span>
-            <Link href="/auth/signup" className="text-slate-900 hover:underline">
+            <span className="text-muted-foreground mb-4">Need an account? </span>
+            <Link href="/auth/signup" className="text-muted-foreground mb-4 hover:underline">
               Sign up
             </Link>
           </div>

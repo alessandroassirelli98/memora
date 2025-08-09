@@ -3,11 +3,15 @@ import { Button } from '../../../components/ui/button';
 import { AlertCircle } from 'lucide-react';
 import { MainInterfaceProps } from '../types';
 import { ScrapingInterface } from './scraping-interface';
+import { ScraperManager } from '../scrapers';
+import { DatabaseService } from '../services/database-service';
 
 export const MainInterface: React.FC<MainInterfaceProps> = ({ onLogout }) => {
   const [currentTab, setCurrentTab] = useState<chrome.tabs.Tab | null>(null);
-  const [isKindlePage, setIsKindlePage] = useState<boolean>(false);
+  const [isScrapablePage, setIsScrapablePage] = useState<boolean>(false);
   const [isScraping, setIsScraping] = useState<boolean>(false);
+  const [scraperManager] = useState(() => new ScraperManager());
+  const [databaseService] = useState(() => new DatabaseService());
 
   useEffect(() => {
     // Get current tab information
@@ -15,70 +19,71 @@ export const MainInterface: React.FC<MainInterfaceProps> = ({ onLogout }) => {
       const tab = tabs[0];
       setCurrentTab(tab);
       
-      // Check if it's a Kindle/notebook page
+      // Check if it's a scrapable page
       const url = tab.url || '';
-      const isKindle = url.includes('kindle.amazon.com') || 
-                      url.includes('read.amazon.com') ||
-                      url.includes('notebook') ||
-                      url.includes('highlights') ||
-                      url.includes('notes');
-      setIsKindlePage(isKindle);
+      const availableScrapers = scraperManager.getScrapers().filter(scraper => scraper.canHandle(url));
+      setIsScrapablePage(availableScrapers.length > 0);
     });
-  }, []);
+  }, [scraperManager]);
 
   const handleScrape = async (): Promise<void> => {
     setIsScraping(true);
     
     try {
-      // Inject content script to extract highlights
-      if (currentTab?.id) {
-        await chrome.scripting.executeScript({
-          target: { tabId: currentTab.id },
-          func: () => {
-            // This function will run in the context of the webpage
-            const highlights: string[] = [];
-            
-            // Look for common highlight selectors
-            const selectors = [
-              '.highlight',
-              '.note',
-              '.annotation',
-              '[data-highlight]',
-              '.kindle-highlight',
-              '.amazon-highlight'
-            ];
-            
-            selectors.forEach(selector => {
-              const elements = document.querySelectorAll(selector);
-              elements.forEach(el => {
-                const text = el.textContent?.trim();
-                if (text) {
-                  highlights.push(text);
-                }
-              });
-            });
-            
-            // Also look for text that might be highlighted
-            const allText = document.body.innerText;
-            const lines = allText.split('\n').filter(line => line.trim().length > 10);
-            
-            return {
-              highlights,
-              pageText: lines.slice(0, 50), // First 50 lines
-              url: window.location.href,
-              title: document.title
-            };
+      if (!currentTab?.url) {
+        throw new Error('No active tab URL found');
+      }
+
+      // Use the scraper manager to handle the extraction
+      const result = await scraperManager.scrape(currentTab.url);
+      
+      if (result.success && result.data) {
+        const bookData = result.data;
+        console.log('Extracted book data:', bookData);
+        
+        try {
+          // Save the data to the database
+          const saveResult = await databaseService.saveBookData(bookData);
+          
+          let summary = `Extraction completed!\n\nBook: ${bookData.title}\nAuthor: ${bookData.author}\nNew Highlights: ${saveResult.highlightsCount}\nNew Notes: ${saveResult.notesCount}`;
+          
+          // Add information about skipped items
+          if (saveResult.skippedHighlights > 0 || saveResult.skippedNotes > 0) {
+            summary += `\nSkipped (already exist): ${saveResult.skippedHighlights} highlights, ${saveResult.skippedNotes} notes`;
           }
-        });
+          
+          summary += `\nSource: ${bookData.source}`;
+          
+          // Add metadata if available
+          if (bookData.metadata) {
+            if (bookData.metadata.totalHighlights !== undefined) {
+              summary += `\nTotal highlights in book: ${bookData.metadata.totalHighlights}`;
+            }
+            if (bookData.metadata.totalNotes !== undefined) {
+              summary += `\nTotal notes in book: ${bookData.metadata.totalNotes}`;
+            }
+            if (bookData.metadata.lastAccessed) {
+              summary += `\nLast accessed: ${bookData.metadata.lastAccessed}`;
+            }
+          }
+          
+          summary += `\n\nBook ID: ${saveResult.bookId}`;
+          summary += '\n\nData has been saved to your library!';
+          alert(summary);
+        } catch (dbError) {
+          console.error('Database error:', dbError);
+          alert(`Extraction completed but failed to save to database: ${dbError instanceof Error ? dbError.message : 'Unknown error'}`);
+        }
+      } else {
+        throw new Error(result.error || 'Extraction failed');
       }
       
       // Simulate processing time
       await new Promise(resolve => setTimeout(resolve, 2000));
       
-      alert('Extraction completed! Highlights saved to your library.');
     } catch (error) {
       console.error('Scraping error:', error);
-      alert('Failed to extract highlights. Please try again.');
+      alert(`Failed to extract highlights: ${error instanceof Error ? error.message : 'Unknown error'}`);
     } finally {
       setIsScraping(false);
     }
@@ -88,7 +93,7 @@ export const MainInterface: React.FC<MainInterfaceProps> = ({ onLogout }) => {
     alert('Main action clicked!');
   };
 
-  if (isKindlePage) {
+  if (isScrapablePage) {
     return <ScrapingInterface onScrape={handleScrape} isScraping={isScraping} />;
   }
 

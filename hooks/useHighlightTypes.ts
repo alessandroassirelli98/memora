@@ -24,17 +24,17 @@ export function useHighlightTypes() {
   const getBadgeStyleForColor = (color: HighlightColor) => {
     switch (color) {
       case "yellow":
-        return "bg-yellow-200 text-yellow-800 border-yellow-300"
+        return "bg-yellow-200 text-yellow-800 border-yellow-300 dark:bg-yellow-900 dark:text-yellow-200 dark:border-yellow-700"
       case "blue":
-        return "bg-blue-200 text-blue-800 border-blue-300"
+        return "bg-blue-200 text-blue-800 border-blue-300 dark:bg-blue-900 dark:text-blue-200 dark:border-blue-700"
       case "green":
-        return "bg-green-200 text-green-800 border-green-300"
+        return "bg-green-200 text-green-800 border-green-300 dark:bg-green-900 dark:text-green-200 dark:border-green-700"
       case "purple":
-        return "bg-purple-200 text-purple-800 border-purple-300"
+        return "bg-purple-200 text-purple-800 border-purple-300 dark:bg-purple-900 dark:text-purple-200 dark:border-purple-700"
       case "red":
-        return "bg-red-200 text-red-800 border-red-300"
+        return "bg-red-200 text-red-800 border-red-300 dark:bg-red-900 dark:text-red-200 dark:border-red-700"
       default:
-        return "bg-gray-100 text-gray-600 border-gray-300"
+        return "bg-muted text-muted-foreground border-border"
     }
   }
 
@@ -58,38 +58,14 @@ export function useHighlightTypes() {
     })
   }
 
-  // Assign color to type
+  // Assign a color to a type
   const handleAssignColor = (type: string, color: HighlightColor) => {
-    setTypeColorMap((prev) => {
-      const newMap = { ...prev }
-      
-      // Remove this color from any other type that has it
-      Object.keys(newMap).forEach((t) => {
-        if (newMap[t] === color) {
-          newMap[t] = undefined
-        }
-      })
-      
-      // Assign the color to the new type
-      newMap[type] = color
-      return newMap
-    })
+    setTypeColorMap((prev) => ({
+      ...prev,
+      [type]: color,
+    }))
+    setClickedType(null)
   }
-
-  // Close color picker when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      const target = event.target as Element
-      if (!target.closest('.color-picker-container')) {
-        setClickedType(null)
-      }
-    }
-
-    document.addEventListener('mousedown', handleClickOutside)
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside)
-    }
-  }, [])
 
   return {
     types,

@@ -1,4 +1,4 @@
--- Create highlights table for storing user book highlights
+-- Create enhanced highlights table for storing user book highlights with additional metadata
 CREATE TABLE IF NOT EXISTS highlights (
     id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
     book_id UUID REFERENCES books(id) ON DELETE CASCADE NOT NULL,
@@ -7,16 +7,20 @@ CREATE TABLE IF NOT EXISTS highlights (
     note TEXT,
     page_number INTEGER,
     chapter VARCHAR(255),
-    color VARCHAR(20) CHECK (color IN ('yellow', 'blue', 'green', 'red', 'purple')) DEFAULT 'yellow',
+    color VARCHAR(20) CHECK (color IN ('yellow', 'blue', 'green', 'red', 'purple', 'pink', 'orange')) DEFAULT 'yellow',
     date_created TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
     created_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
-    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW()
+    updated_at TIMESTAMP WITH TIME ZONE DEFAULT NOW(),
+    location VARCHAR(255), -- Page/location information from source
+    type VARCHAR(20) CHECK (type IN ('highlight', 'note')) DEFAULT 'highlight' -- Distinguish between highlights and notes
 );
 
 -- Create indexes for faster queries
 CREATE INDEX IF NOT EXISTS idx_highlights_book_id ON highlights(book_id);
 CREATE INDEX IF NOT EXISTS idx_highlights_user_id ON highlights(user_id);
 CREATE INDEX IF NOT EXISTS idx_highlights_date_created ON highlights(date_created);
+CREATE INDEX IF NOT EXISTS idx_highlights_type ON highlights(type);
+CREATE INDEX IF NOT EXISTS idx_highlights_color ON highlights(color);
 
 -- Enable Row Level Security (RLS)
 ALTER TABLE highlights ENABLE ROW LEVEL SECURITY;
@@ -33,3 +37,7 @@ CREATE POLICY "Users can update their own highlights" ON highlights
 
 CREATE POLICY "Users can delete their own highlights" ON highlights
     FOR DELETE USING (auth.uid() = user_id);
+
+-- Add a unique constraint to prevent duplicate highlights for the same book and user
+CREATE UNIQUE INDEX IF NOT EXISTS idx_highlights_book_user_text 
+ON highlights(book_id, user_id, text) WHERE text IS NOT NULL; 

@@ -14,9 +14,9 @@ export const ScrapingInterface: React.FC<ScrapingInterfaceProps> = ({ onScrape, 
         <div className="flex justify-center mb-3">
           <BookMarked className="w-10 h-10 text-accent mx-auto" />
         </div>
-        <h3 className="text-lg font-semibold mb-2 tracking-tight">Kindle/Notebook Detected</h3>
+        <h3 className="text-lg font-semibold mb-2 tracking-tight">Reading Page Detected</h3>
         <p className="text-sm text-muted-foreground font-light">
-          We found a reading page. Extract your highlights and notes.
+          We found a supported reading page. Extract your highlights and notes.
         </p>
       </div>
 

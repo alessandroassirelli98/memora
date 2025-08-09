@@ -107,6 +107,7 @@ MOCK_HIGHLIGHTS: List[Dict[str, Any]] = [
         "user_id": "b7b9d31b-59e8-4bd2-b55b-c5aa12b6f144",
         "parent_id": None,
         "child_ids": ["2"],
+        "type": "reflection"
     },
     {
         "id": "2",
@@ -120,6 +121,7 @@ MOCK_HIGHLIGHTS: List[Dict[str, Any]] = [
         "user_id": "b7b9d31b-59e8-4bd2-b55b-c5aa12b6f144",
         "parent_id": "1",
         "child_ids": [],
+        "type": "general"
     },
     {
         "id": "3",
@@ -133,6 +135,7 @@ MOCK_HIGHLIGHTS: List[Dict[str, Any]] = [
         "user_id": "b7b9d31b-59e8-4bd2-b55b-c5aa12b6f144",
         "parent_id": None,
         "child_ids": [],
+        "type": "fact"
     },
     {
         "id": "4",
@@ -146,6 +149,7 @@ MOCK_HIGHLIGHTS: List[Dict[str, Any]] = [
         "user_id": "b7b9d31b-59e8-4bd2-b55b-c5aa12b6f144",
         "parent_id": None,
         "child_ids": [],
+        "type": "reflection"
     }
 ]
 
@@ -253,7 +257,8 @@ def add_highlight(highlight_data: Dict[str, Any], user_id: str) -> Dict[str, Any
         "id": str(len(MOCK_HIGHLIGHTS) + 1),
         **highlight_data,
         "user_id": user_id,
-        "date_created": datetime.now().isoformat()
+        "date_created": datetime.now().isoformat(),
+        "type": highlight_data.get("type", "general")  # Default to "general" if not specified
     }
     
     MOCK_HIGHLIGHTS.append(new_highlight)

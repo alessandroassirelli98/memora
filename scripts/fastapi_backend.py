@@ -79,6 +79,7 @@ class HighlightCreate(BaseModel):
     page_number: Optional[int] = None
     chapter: Optional[str] = None
     color: str = "yellow"
+    type: str = "general"  # "general", "fact", "reflection", "data"
 
 class Highlight(BaseModel):
     id: str
@@ -199,41 +200,40 @@ async def get_highlights(
 
 # Insights endpoints
 @app.get("/book/insights", response_model=List[AIInsight])
-async def get_highlights(
+async def get_insights(
     book_id: str,
     user_id: str = Depends(get_current_user)
 ):
-    """Get all highlights for a specific book"""
+    """Get all insights for a specific book"""
     try:
         # First verify the book belongs to the user
         book = get_book_by_id(book_id, user_id)
         if not book:
             raise HTTPException(status_code=404, detail="Book not found")
         
-        # Get highlights for this book
+        # Get insights for this book
         insights = get_insights_by_book_id(book_id, user_id)
         return insights
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
     
-@app.get("/book/highlights", response_model=Highlight)
+@app.post("/book/highlights", response_model=Highlight)
 async def create_highlight(
-    highlight_data: dict,
+    highlight_data: HighlightCreate,
+    book_id: str,
     user_id: str = Depends(get_current_user)
 ):
     """Create a new highlight for a book"""
     try:
-        book_id = highlight_data.get("book_id")
-        if not book_id:
-            raise HTTPException(status_code=400, detail="book_id is required")
-        
         # First verify the book belongs to the user
         book = get_book_by_id(book_id, user_id)
         if not book:
             raise HTTPException(status_code=404, detail="Book not found")
         
         # Add the highlight
-        new_highlight = add_highlight(highlight_data, user_id)
+        highlight_dict = highlight_data.dict()
+        highlight_dict["book_id"] = book_id
+        new_highlight = add_highlight(highlight_dict, user_id)
         return new_highlight
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
