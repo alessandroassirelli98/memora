@@ -60,7 +60,7 @@ export function NavbarExtension() {
           <div className="flex h-16 items-center justify-between">
             <div className="flex items-center space-x-2 select-none">
               <BookOpen className="h-6 w-6 text-accent" />
-              <span className="font-semibold text-xl tracking-tight text-accent">Readwise</span>
+              <span className="font-semibold text-xl tracking-tight text-accent">ThinkInk</span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-9 h-9 bg-muted rounded-md animate-pulse" />
@@ -105,7 +105,7 @@ export function NavbarExtension() {
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center space-x-2 select-none">
             <BookOpen className="h-6 w-6 text-accent" />
-            <span className="font-semibold text-xl tracking-tight text-accent">Readwise</span>
+            <span className="font-semibold text-xl tracking-tight text-accent">ThinkInk</span>
           </div>
           <div className="flex items-center gap-2">
             <Toggle

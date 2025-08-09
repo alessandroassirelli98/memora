@@ -1,6 +1,6 @@
 # Database Service
 
-This directory contains the database service that handles saving scraped book data to Supabase.
+This directory contains the database service that handles saving scraped book data to Supabase for ThinkInk.
 
 ## Overview
 
@@ -81,7 +81,7 @@ metadata: {
   totalNotes: number,
   lastAccessed: string,
   bookCoverUrl: string,
-  source: string, // 'kindle', 'readwise', etc.
+  source: string, // 'kindle', 'thinkink', etc.
   url: string
 }
 ```

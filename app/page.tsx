@@ -73,7 +73,7 @@ export default function HomePage() {
 
         {/* Why Use This App */}
         <div className="max-w-4xl mx-auto mb-10">
-          <h2 className="text-2xl font-semibold text-center mb-10">Why use Readwise Clone?</h2>
+          <h2 className="text-2xl font-semibold text-center mb-10">Why use ThinkInk?</h2>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
             <div className="flex items-start gap-4">
               <CheckCircle className="w-8 h-8 text-accent mt-1" />

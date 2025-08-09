@@ -9,7 +9,7 @@ import jwt
 from datetime import datetime
 from openai import OpenAI
 
-app = FastAPI(title="ReadWise Clone API Extended", version="1.0.0")
+app = FastAPI(title="ThinkInk API Extended", version="1.0.0")
 
 # CORS middleware
 app.add_middleware(

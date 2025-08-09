@@ -10,7 +10,7 @@ Your app is experiencing a "Failed to fetch" error when trying to connect to Sup
 1. **Go to [supabase.com](https://supabase.com)** and sign in to your account
 2. **Click "New Project"**
 3. **Fill in the project details:**
-   - Name: `readwise-clone` (or any name you prefer)
+   - Name: `thinkink` (or any name you prefer)
    - Database Password: Choose a strong password
    - Region: Select the closest region to you
 4. **Click "Create new project"**

@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Readwise Clone Extension",
+  "name": "ThinkInk Extension",
   "version": "1.0",
   "description": "Save and organize your reading highlights from across the web",
   "permissions": [
@@ -15,7 +15,7 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Readwise"
+    "default_title": "ThinkInk"
   },
   "content_security_policy": {
     "extension_pages": "script-src 'self'; object-src 'self'"

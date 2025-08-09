@@ -23,7 +23,7 @@ from mock_data import (
     add_insight
 )
 
-app = FastAPI(title="ReadWise Clone API", version="1.0.0")
+app = FastAPI(title="ThinkInk API", version="1.0.0")
 
 # CORS middleware
 app.add_middleware(
@@ -143,7 +143,7 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
 # Routes
 @app.get("/")
 async def root():
-    return {"message": "ReadWise Clone API"}
+    return {"message": "ThinkInk API"}
 
 @app.get("/books", response_model=List[Book])
 async def get_books(user_id: str = Depends(get_current_user)):
