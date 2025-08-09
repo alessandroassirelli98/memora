@@ -1,4 +1,10 @@
 -- Create enhanced highlights table for storing user book highlights with additional metadata
+-- Note: user_id is kept for performance, security (RLS), and data integrity reasons
+-- Even though it can be derived from book_id, direct user_id access provides:
+-- 1. Faster queries for user-specific operations
+-- 2. Direct RLS enforcement without joins
+-- 3. Better data safety and audit trails
+-- 4. Easier user-centric queries and bulk operations
 CREATE TABLE IF NOT EXISTS highlights (
     id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
     book_id UUID REFERENCES books(id) ON DELETE CASCADE NOT NULL,

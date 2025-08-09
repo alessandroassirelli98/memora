@@ -1,27 +1,21 @@
 from dotenv import load_dotenv
+import argparse
+import os
 
 from fastapi import FastAPI, HTTPException, Depends, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
 from typing import List, Optional
-import os
-from supabase import create_client, Client
 import jwt
 from datetime import datetime
-from mock_data import (
-    get_all_books,
-    get_books_by_user_id, 
-    get_book_by_id, 
-    add_book, 
-    update_book, 
-    delete_book, 
-    get_user_stats,
-    get_highlights_by_book_id,
-    get_insights_by_book_id,
-    add_highlight,
-    add_insight
+
+# Import our normalized interfaces and repositories
+from interfaces import (
+    BookCreate, BookUpdate, Book, HighlightCreate, Highlight, 
+    AIInsight, BookDetail, DataRepository
 )
+from mock_repository import MockDataRepository
+from database_repository import DatabaseRepository
 
 app = FastAPI(title="ThinkInk API", version="1.0.0")
 
@@ -42,76 +36,57 @@ SUPABASE_URL = os.getenv("NEXT_PUBLIC_SUPABASE_URL")
 SUPABASE_KEY = os.getenv("NEXT_PUBLIC_SUPABASE_ANON_KEY")
 SUPABASE_JWT_SECRET = os.getenv("SUPABASE_JWT_SECRET")
 
-supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
-
 # Security
-security = HTTPBearer()
+security = HTTPBearer(auto_error=False)  # Don't auto-raise error if no token
 
-# Pydantic models
-class BookCreate(BaseModel):
-    title: str
-    author: str
-    status: str = "want-to-read"
-    rating: Optional[int] = None
-    notes: Optional[str] = None
+# Global repository instance
+repository: DataRepository = None
 
-class BookUpdate(BaseModel):
-    title: Optional[str] = None
-    author: Optional[str] = None
-    status: Optional[str] = None
-    rating: Optional[int] = None
-    notes: Optional[str] = None
-
-class Book(BaseModel):
-    id: str
-    title: str
-    author: str
-    status: str
-    rating: Optional[int] = None
-    notes: Optional[str] = None
-    date_added: datetime
-    date_completed: Optional[datetime] = None
-    user_id: str
-
-class HighlightCreate(BaseModel):
-    text: str
-    note: Optional[str] = None
-    page_number: Optional[int] = None
-    chapter: Optional[str] = None
-    color: str = "yellow"
-    type: str = "general"  # "general", "fact", "reflection", "data"
-
-class Highlight(BaseModel):
-    id: str
-    book_id: str
-    text: str
-    note: Optional[str] = None
-    page_number: Optional[int] = None
-    chapter: Optional[str] = None
-    date_created: datetime
-    color: str
-    user_id: str
-    parent_id: Optional[str] = None
-    child_ids: List[str] = []
-    type: str  # "general", "fact", "reflection", "data"
-
-class AIInsight(BaseModel):
-    id: str
-    book_id: str
-    title: str
-    content: str
-    date_generated: datetime
-    user_id: str
-
-class BookDetail(BaseModel):
-    book: Book
-    highlights: List[Highlight]
-    insights: List[AIInsight]
+def get_repository() -> DataRepository:
+    """Get the current repository instance"""
+    return repository
 
 # Authentication dependency
 async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)):
+    # Check if we're in development mode
+    dev_mode = os.getenv("DEV_MODE", "false").lower() == "true"
+    
+    # If no credentials provided and we're in development mode, use a default user
+    if not credentials and (dev_mode or not SUPABASE_JWT_SECRET):
+        print("Warning: No authentication credentials provided. Using default user for development.")
+        return "b7b9d31b-59e8-4bd2-b55b-c5aa12b6f144"  # Default user ID from mock data
+    
+    if not credentials:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Authentication credentials required",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+    
     try:
         token = credentials.credentials
+        
+        # Check if JWT secret is configured
+        if not SUPABASE_JWT_SECRET:
+            # If no JWT secret is configured, try to decode without validation for development
+            print("Warning: SUPABASE_JWT_SECRET not configured. Using unverified token for development.")
+            try:
+                unverified_payload = jwt.decode(token, options={"verify_signature": False})
+                user_id = unverified_payload.get("sub")
+                if user_id:
+                    return user_id
+                else:
+                    raise HTTPException(
+                        status_code=status.HTTP_401_UNAUTHORIZED,
+                        detail="Invalid token format",
+                        headers={"WWW-Authenticate": "Bearer"},
+                    )
+            except jwt.PyJWTError as e:
+                raise HTTPException(
+                    status_code=status.HTTP_401_UNAUTHORIZED,
+                    detail="Invalid token format",
+                    headers={"WWW-Authenticate": "Bearer"},
+                )
         
         # First, decode without validation to get the audience
         unverified_payload = jwt.decode(token, options={"verify_signature": False})
@@ -149,8 +124,8 @@ async def root():
 async def get_books(user_id: str = Depends(get_current_user)):
     """Get all books for the authenticated user"""
     try:
-        # Use mock data instead of database query
-        books = get_all_books()
+        repo = get_repository()
+        books = repo.get_all_books(user_id)
         return books
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -159,9 +134,9 @@ async def get_books(user_id: str = Depends(get_current_user)):
 async def create_book(book: BookCreate, user_id: str = Depends(get_current_user)):
     """Create a new book for the authenticated user"""
     try:
+        repo = get_repository()
         book_data = book.dict()
-        # Use mock data instead of database insert
-        new_book = add_book(book_data, user_id)
+        new_book = repo.add_book(book_data, user_id)
         return new_book
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -170,8 +145,8 @@ async def create_book(book: BookCreate, user_id: str = Depends(get_current_user)
 async def get_book_detail(book_id: str, user_id: str = Depends(get_current_user)):
     """Get complete book details including highlights and insights"""
     try:
-        # Get book details
-        book = get_book_by_id(book_id, user_id)
+        repo = get_repository()
+        book = repo.get_book_by_id(book_id, user_id)
         if not book:
             raise HTTPException(status_code=404, detail="Book not found")
         
@@ -187,13 +162,14 @@ async def get_highlights(
 ):
     """Get all highlights for a specific book"""
     try:
+        repo = get_repository()
         # First verify the book belongs to the user
-        book = get_book_by_id(book_id, user_id)
+        book = repo.get_book_by_id(book_id, user_id)
         if not book:
             raise HTTPException(status_code=404, detail="Book not found")
         
         # Get highlights for this book
-        highlights = get_highlights_by_book_id(book_id, user_id)
+        highlights = repo.get_highlights_by_book_id(book_id, user_id)
         return highlights
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -206,13 +182,14 @@ async def get_insights(
 ):
     """Get all insights for a specific book"""
     try:
+        repo = get_repository()
         # First verify the book belongs to the user
-        book = get_book_by_id(book_id, user_id)
+        book = repo.get_book_by_id(book_id, user_id)
         if not book:
             raise HTTPException(status_code=404, detail="Book not found")
         
         # Get insights for this book
-        insights = get_insights_by_book_id(book_id, user_id)
+        insights = repo.get_insights_by_book_id(book_id, user_id)
         return insights
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -225,15 +202,16 @@ async def create_highlight(
 ):
     """Create a new highlight for a book"""
     try:
+        repo = get_repository()
         # First verify the book belongs to the user
-        book = get_book_by_id(book_id, user_id)
+        book = repo.get_book_by_id(book_id, user_id)
         if not book:
             raise HTTPException(status_code=404, detail="Book not found")
         
         # Add the highlight
         highlight_dict = highlight_data.dict()
         highlight_dict["book_id"] = book_id
-        new_highlight = add_highlight(highlight_dict, user_id)
+        new_highlight = repo.add_highlight(highlight_dict, user_id)
         return new_highlight
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
@@ -243,18 +221,63 @@ async def create_highlight(
 async def create_insight(book_id: str, insight_data: dict, user_id: str = Depends(get_current_user)):
     """Create a new AI insight for a book"""
     try:
+        repo = get_repository()
         # First verify the book belongs to the user
-        book = get_book_by_id(book_id, user_id)
+        book = repo.get_book_by_id(book_id, user_id)
         if not book:
             raise HTTPException(status_code=404, detail="Book not found")
         
         # Add the insight
         insight_data["book_id"] = book_id
-        new_insight = add_insight(insight_data, user_id)
+        new_insight = repo.add_insight(insight_data, user_id)
         return new_insight
     except Exception as e:
         raise HTTPException(status_code=500, detail=str(e))
 
-if __name__ == "__main__":
+def main():
+    """Main function to run the FastAPI server with command line arguments"""
+    parser = argparse.ArgumentParser(description="ThinkInk API Server")
+    parser.add_argument(
+        "--use-mock", 
+        action="store_true", 
+        help="Use mock data instead of database"
+    )
+    parser.add_argument(
+        "--dev-mode", 
+        action="store_true", 
+        help="Run in development mode (bypasses authentication if no JWT secret configured)"
+    )
+    parser.add_argument(
+        "--host", 
+        default="0.0.0.0", 
+        help="Host to bind to (default: 0.0.0.0)"
+    )
+    parser.add_argument(
+        "--port", 
+        type=int, 
+        default=8000, 
+        help="Port to bind to (default: 8000)"
+    )
+    
+    args = parser.parse_args()
+    
+    # Initialize the appropriate repository
+    global repository
+    if args.use_mock:
+        print("Using mock data repository")
+        repository = MockDataRepository()
+    else:
+        print("Using database repository")
+        repository = DatabaseRepository()
+    
+    # Set development mode
+    if args.dev_mode:
+        print("Running in development mode")
+        os.environ["DEV_MODE"] = "true"
+    
+    # Run the server
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host=args.host, port=args.port)
+
+if __name__ == "__main__":
+    main()
