@@ -1,6 +1,6 @@
 # Database Service
 
-This directory contains the database service that handles saving scraped book data to Supabase for ThinkInk.
+This directory contains the database service that handles saving scraped book data to Supabase for Memora.
 
 ## Overview
 

@@ -8,7 +8,7 @@ import { ThemeProvider } from "@/components/theme-provider"
 const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
-  title: "ThinkInk - Remember What You Read",
+  title: "Memora - Remember What You Read",
   description: "Capture, organize, and review the best insights from your reading.",
   generator: 'v0.dev'
 }

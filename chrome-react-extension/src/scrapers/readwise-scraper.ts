@@ -1,8 +1,8 @@
 import { BaseScraper, ScraperResult, BookData, Highlight } from './types';
 
 export class ReadwiseScraper implements BaseScraper {
-  name = 'ThinkInk Readwise Scraper';
-  description = 'Extracts highlights and notes from Readwise pages for ThinkInk';
+  name = 'Memora Readwise Scraper';
+  description = 'Extracts highlights and notes from Readwise pages for Memora';
 
   canHandle(url: string): boolean {
     return url.includes('readwise.io') || 
@@ -47,7 +47,7 @@ export class ReadwiseScraper implements BaseScraper {
       };
 
     } catch (error) {
-      console.error('ThinkInk Readwise scraping error:', error);
+      console.error('Memora Readwise scraping error:', error);
       return {
         success: false,
         error: error instanceof Error ? error.message : 'Unknown error occurred'

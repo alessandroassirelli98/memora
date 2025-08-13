@@ -1,7 +1,7 @@
 {
-    "name": "thinkink-extension",
+    "name": "memora-extension",
     "version": "1.0.0",
-    "description": "ThinkInk Chrome extension for capturing reading highlights and notes",
+    "description": "Memora Chrome extension for capturing reading highlights and notes",
     "main": "popup.js",
     "scripts": {
         "build": "webpack --mode production",

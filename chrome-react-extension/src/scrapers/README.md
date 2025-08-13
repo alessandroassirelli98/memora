@@ -1,6 +1,6 @@
 # Scrapers
 
-This directory contains the modular scraper system for the ThinkInk Chrome extension. The system is designed to be easily extensible, allowing you to add new scrapers for different reading platforms.
+This directory contains the modular scraper system for the Memora Chrome extension. The system is designed to be easily extensible, allowing you to add new scrapers for different reading platforms.
 
 ## Architecture
 
@@ -9,7 +9,7 @@ This directory contains the modular scraper system for the ThinkInk Chrome exten
 - **`types.ts`**: Defines the interfaces and types used by all scrapers
 - **`scraper-manager.ts`**: Manages multiple scrapers and automatically selects the appropriate one
 - **`kindle-scraper.ts`**: Extracts highlights and notes from Kindle notebook pages
-- **`readwise-scraper.ts`**: Example scraper for Readwise pages (for ThinkInk)
+- **`readwise-scraper.ts`**: Example scraper for Readwise pages (for Memora)
 
 ### Key Interfaces
 
@@ -234,7 +234,7 @@ The Kindle scraper now extracts additional metadata from the page:
 
 ## Example: Adding Readwise Support
 
-The `readwise-scraper.ts` file demonstrates how to add support for a new platform for ThinkInk. It shows:
+The `readwise-scraper.ts` file demonstrates how to add support for a new platform for Memora. It shows:
 
 - How to detect Readwise URLs
 - How to extract book information

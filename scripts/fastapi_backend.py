@@ -17,7 +17,7 @@ from interfaces import (
 from mock_repository import MockDataRepository
 from database_repository import DatabaseRepository
 
-app = FastAPI(title="ThinkInk API", version="1.0.0")
+app = FastAPI(title="Memora API", version="1.0.0")
 
 # CORS middleware
 app.add_middleware(
@@ -124,7 +124,7 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
 # Routes
 @app.get("/")
 async def root():
-    return {"message": "ThinkInk API"}
+    return {"message": "Memora API"}
 
 @app.get("/books", response_model=List[Book])
 async def get_books(credentials: HTTPAuthorizationCredentials = Depends(security)):
@@ -305,7 +305,7 @@ async def create_insight(book_id: str, insight_data: dict, credentials: HTTPAuth
 
 def main():
     """Main function to run the FastAPI server with command line arguments"""
-    parser = argparse.ArgumentParser(description="ThinkInk API Server")
+    parser = argparse.ArgumentParser(description="Memora API Server")
     parser.add_argument(
         "--use-mock", 
         action="store_true", 

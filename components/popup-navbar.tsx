@@ -81,7 +81,7 @@ export function PopupNavbar({ onLogoClick, onSignIn, onLogout }: { onLogoClick?:
               onClick={handleLogoClick}
             >
               <BookOpen className="h-5 w-5 text-accent" />
-              <span className="font-semibold text-lg tracking-tight text-accent">ThinkInk</span>
+              <span className="font-semibold text-lg tracking-tight text-accent">Memora</span>
             </div>
             <div className="flex items-center gap-1">
               <div className="h-7 w-7 bg-muted rounded-md animate-pulse" />
@@ -134,7 +134,7 @@ export function PopupNavbar({ onLogoClick, onSignIn, onLogout }: { onLogoClick?:
             onClick={handleLogoClick}
           >
             <BookOpen className="h-5 w-5 text-accent" />
-            <span className="font-semibold text-lg tracking-tight text-accent">ThinkInk</span>
+            <span className="font-semibold text-lg tracking-tight text-accent">Memora</span>
           </div>
           <div className="flex items-center gap-1">
             <Toggle
