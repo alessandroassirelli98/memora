@@ -47,18 +47,28 @@ def _convert_string_to_datetime(data: Dict[str, Any]) -> Dict[str, Any]:
             print(f"Warning: Could not parse date_completed: {converted['date_completed']}")
     
     # Convert date_created
-    if "date_created" in converted and isinstance(converted["date_created"], str):
-        try:
-            converted["date_created"] = datetime.fromisoformat(converted["date_created"].replace('Z', '+00:00'))
-        except ValueError:
-            print(f"Warning: Could not parse date_created: {converted['date_created']}")
+    if "date_created" in converted:
+        if isinstance(converted["date_created"], str):
+            try:
+                converted["date_created"] = datetime.fromisoformat(converted["date_created"].replace('Z', '+00:00'))
+            except ValueError:
+                print(f"Warning: Could not parse date_created: {converted['date_created']}")
+                converted["date_created"] = datetime.now()  # Use current time as fallback
+        elif converted["date_created"] is None:
+            # Handle None values by setting to current time
+            converted["date_created"] = datetime.now()
     
     # Convert date_generated
-    if "date_generated" in converted and isinstance(converted["date_generated"], str):
-        try:
-            converted["date_generated"] = datetime.fromisoformat(converted["date_generated"].replace('Z', '+00:00'))
-        except ValueError:
-            print(f"Warning: Could not parse date_generated: {converted['date_generated']}")
+    if "date_generated" in converted:
+        if isinstance(converted["date_generated"], str):
+            try:
+                converted["date_generated"] = datetime.fromisoformat(converted["date_generated"].replace('Z', '+00:00'))
+            except ValueError:
+                print(f"Warning: Could not parse date_generated: {converted['date_generated']}")
+                converted["date_generated"] = datetime.now()  # Use current time as fallback
+        elif converted["date_generated"] is None:
+            # Handle None values by setting to current time
+            converted["date_generated"] = datetime.now()
     
     return converted
 
